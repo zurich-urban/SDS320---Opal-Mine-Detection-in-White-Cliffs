@@ -1,4 +1,4 @@
-Data includes foru folder:
+Data includes three folders:
  
 1) processed: This contains the data needed to create the COCO format annotation training data. 
 2) tiled_raster: This contains the 504 tiles that the original raster that covered the whole AOI was split into,
