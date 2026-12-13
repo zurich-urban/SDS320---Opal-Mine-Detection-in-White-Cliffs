@@ -1,4 +1,5 @@
 # Opal Mine Detection in White Cliffs, Australia
+
 ---
 ## Short summary
 
@@ -7,6 +8,7 @@ This project attempts to estimate the number and rough location of opal mines in
 It does this by using georeferenced aerial imagery of the area as input for a GeoAI Object Detection Model. 
 
 The model output is later evaluated for accuracy and used for estimating the number of opal mines. 
+
 ---
 ## Research question
 
@@ -25,6 +27,7 @@ Two images were selected as data for the project, covering an area of around 22 
 New South Wales Spatial Services – Department of Customer Service (pub) (2005) [1]: Historic Aerial Photos: WHITE CLIFFS. Image Tile: 4906_12_059. 13/04/2005. Sheetname – WHITE CLIFFS, sheetnum – 7536, film – 4906, run – 12, frame – 59. Available at (as of 10.12.2026): https://portal.spatial.nsw.gov.au/client/services?id=f7c215b873864d44bccddda8075238cb
 
 New South Wales Spatial Services – Department of Customer Service (pub) (2005) [2]:  Historic Aerial Photos: WHITE CLIFFS. Image Tile: 4906_12_057. 13/04/2005. Sheetname – WHITE CLIFFS, sheetnum – 7536, film – 4906, run – 12, frame – 57. Available at (as of 10.12.2026): https://portal.spatial.nsw.gov.au/client/services?id=f7c215b873864d44bccddda8075238cb
+
 ---
 ## Methods
 
@@ -32,11 +35,21 @@ The raw data was manually georeferenced in QGIS and then merged into a raster co
 
 From this raster a training area was extracted with which annotated training data in a COCO format was created. 
 
-This training data was used to train a multi-class fasterrcnn_resnet50_fpn_v2 Object Detection model using the GeoAI python suite. This model is suited for this task, because it has high accuracy when detecting small object like opal mines. The raster was then split into 504 smaller tiles. These tiles were then fed into the trained model in order to infer opal mine objects in the AOI. For tile a predictive tile was generated. In post-processing the predictive tiles were merged back together into a predictive raster that covers the whole AOI. From this predictive raster the bounding boxes for each detected opal mine in the opal fields were extracted, and then their accuracy evaluated. 
+This training data was used to train a multi-class fasterrcnn_resnet50_fpn_v2 Object Detection model using the GeoAI python suite.
+
+This model is suited for this task, because it has high accuracy when detecting small object like opal mines. 
+
+The raster was then split into 504 smaller tiles. These tiles were then fed into the trained model in order to infer opal mine objects in the AOI.
+
+For each a tile a predictive tile was generated. In post-processing the predictive tiles were merged back together into a predictive raster that covers the whole AOI.
+
+From this predictive raster the bounding boxes for each detected opal mine in the opal fields were extracted, and then their accuracy evaluated. 
+
 ---
 ## Repository structure
 
 This repository has four major folders:
+
 1)	Data has all the data needed to: create the COCO training data, run inference, post-process and evaluate the results
 2)	Models contains the training data as well as the training history, class summary and training summary of the multi-class model used in the project. The model itself is not present because its file size is too large to upload but it can be recreated with the Notebook.
 3)	Notebooks contains “project_wprkflow.ipynb” a JuptyerNotebook. It documents the entire project and enables you to reproduce all needed files and results.
@@ -87,12 +100,14 @@ Originally, single-class models that only detected mines were deployed, which of
 To solve this issue, multi-class models were adopted, which improved mine detection by filtering out the other classes. 
 
 The final model is better at separating mines and vegetation than prior ones, but still struggles at identifying structures.
+
 ---
 ## AI use
 
 I used the Open AI ChatGPT (GPT-6 Luna) large language model as a tool during the preparation of this project to assist in debugging code and researching Python error messages as well as Jupyter-Kernel crash error messages. 
 
 All AI-assisted content was reviewed, edited and validated by me. Apart from the uses listed above, no AI tools were used in the preparation of this submission.
+
 ---
 ## Licence and citation
 
